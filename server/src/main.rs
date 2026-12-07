@@ -404,3 +404,145 @@ async fn save_progress(
     tx.commit().map_err(internal_error)?;
     Ok("OK")
 }
+
+#[cfg(test)]
+mod persistence_tests {
+    use super::*;
+
+    fn setup_database() -> Connection {
+        let mut conn = Connection::open_in_memory().unwrap();
+        migrate_schema(&mut conn).unwrap();
+        conn
+    }
+
+    #[test]
+    fn migrations_are_applied_only_once() {
+        let mut conn = setup_database();
+
+        // Jalankan migration sekali lagi.
+        migrate_schema(&mut conn).unwrap();
+
+        let migration_count: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM schema_migrations",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+
+        assert_eq!(migration_count, 2);
+
+        let bridge_column: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM pragma_table_info('player_saves')
+                 WHERE name = 'bridge_open'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+
+        assert_eq!(bridge_column, 1);
+    }
+
+    #[test]
+    fn bridge_open_defaults_to_closed_and_can_be_opened() {
+        let conn = setup_database();
+
+        conn.execute(
+            "INSERT INTO users (username, password_hash)
+             VALUES ('player_test', 'test_hash')",
+            [],
+        )
+        .unwrap();
+
+        conn.execute(
+            "INSERT INTO player_saves (user_id) VALUES (1)",
+            [],
+        )
+        .unwrap();
+
+        let initial_status: i64 = conn
+            .query_row(
+                "SELECT bridge_open FROM player_saves WHERE user_id = 1",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+
+        assert_eq!(initial_status, 0);
+
+        conn.execute(
+            "UPDATE player_saves SET bridge_open = 1 WHERE user_id = 1",
+            [],
+        )
+        .unwrap();
+
+        let updated_status: i64 = conn
+            .query_row(
+                "SELECT bridge_open FROM player_saves WHERE user_id = 1",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+
+        assert_eq!(updated_status, 1);
+    }
+
+    #[test]
+    fn vector_items_are_unique_per_player() {
+        let conn = setup_database();
+
+        conn.execute_batch(
+            "INSERT INTO users (username, password_hash)
+             VALUES ('player_one', 'hash1'),
+                    ('player_two', 'hash2');"
+        )
+        .unwrap();
+
+        let insert_item = "
+            INSERT INTO player_vectors
+                (user_id, item_id, label, x, y)
+            VALUES (?1, ?2, ?3, ?4, ?5)
+            ON CONFLICT (user_id, item_id) DO NOTHING
+        ";
+
+        // Pemain pertama mengambil item yang sama dua kali.
+        conn.execute(
+            insert_item,
+            params![1, 0, "A", 1.0, 2.0],
+        )
+        .unwrap();
+
+        conn.execute(
+            insert_item,
+            params![1, 0, "A", 1.0, 2.0],
+        )
+        .unwrap();
+
+        // Pemain kedua boleh memiliki item dengan ID yang sama.
+        conn.execute(
+            insert_item,
+            params![2, 0, "A", 1.0, 2.0],
+        )
+        .unwrap();
+
+        let player_one_count: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM player_vectors WHERE user_id = 1",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+
+        let player_two_count: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM player_vectors WHERE user_id = 2",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+
+        assert_eq!(player_one_count, 1);
+        assert_eq!(player_two_count, 1);
+    }
+}
