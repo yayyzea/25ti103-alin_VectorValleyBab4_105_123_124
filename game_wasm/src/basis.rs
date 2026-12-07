@@ -2,7 +2,7 @@ use crate::linalg::Vec2;
 
 /// Matriks 2×2 dengan vektor a dan b sebagai kolom.
 pub fn determinant(a: Vec2, b: Vec2) -> f64 {
-    a.x * b.y - a.y * b.x
+    (a.x as f64) * (b.y as f64) - (a.y as f64) * (b.x as f64)
 }
 
 /// Dua kolom membentang R² jika determinannya tidak mendekati nol.
@@ -17,9 +17,9 @@ pub fn coordinates_in_basis(a: Vec2, b: Vec2, t: Vec2) -> Option<Vec2> {
         return None;
     }
     // Cramer's rule for B·c = t, B = [a b]
-    let c1 = (t.x * b.y - b.x * t.y) / det;
-    let c2 = (a.x * t.y - a.y * t.x) / det;
-    Some(Vec2 { x: c1, y: c2 })
+    let c1 = ((t.x as f64) * (b.y as f64) - (b.x as f64) * (t.y as f64)) / det;
+    let c2 = ((a.x as f64) * (t.y as f64) - (a.y as f64) * (t.x as f64)) / det;
+    Some(Vec2 { x: c1 as f32, y: c2 as f32 })
 }
 #[cfg(test)]
 mod tests {
