@@ -1,0 +1,9 @@
+D:\sem3_ziri\alin\P14\starter2_2\starter2\server\target\debug\deps\zmij-d03a7e6b8d728323.d: C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\lib.rs C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\stdarch_x86.rs C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\traits.rs
+
+D:\sem3_ziri\alin\P14\starter2_2\starter2\server\target\debug\deps\libzmij-d03a7e6b8d728323.rlib: C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\lib.rs C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\stdarch_x86.rs C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\traits.rs
+
+D:\sem3_ziri\alin\P14\starter2_2\starter2\server\target\debug\deps\libzmij-d03a7e6b8d728323.rmeta: C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\lib.rs C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\stdarch_x86.rs C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\traits.rs
+
+C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\lib.rs:
+C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\stdarch_x86.rs:
+C:\Users\ZAHRA\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23\src\traits.rs:
